@@ -26,8 +26,10 @@ rules:
       - java/lang/StackTraceElement
       - java/lang/String
       - java/lang/Class
+      - java/lang/ClassLoader
       - java/util/Iterator
       - java/util/UUID
+      - java/util/Arrays
       - java/util/List
       - java/util/Map
       - java/util/Set
@@ -38,5 +40,6 @@ rules:
 
   - match:
       - android/bluetooth/le/ScanCallback
+      - android/bluetooth/le/AdvertisingSetCallback
       - android/bluetooth/BluetoothGattCallback
     proxy: true

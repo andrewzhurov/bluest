@@ -156,6 +156,7 @@ pub use error::Error;
 #[cfg(feature = "l2cap")]
 pub use l2cap_channel::{L2capChannel, L2capChannelReader, L2capChannelWriter};
 pub use service::Service;
+pub use sys::adapter::AdHandle;
 pub use sys::DeviceId;
 #[cfg(not(target_os = "linux"))]
 pub use uuid::Uuid;

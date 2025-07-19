@@ -1,15 +1,18 @@
+#![allow(unsafe_code)]
+
 use std::collections::HashMap;
 use std::sync::Arc;
 
 use async_channel::Sender;
 use futures_core::Stream;
 use futures_lite::{stream, StreamExt};
-use java_spaghetti::{ByteArray, Env, Global, Local, Null, PrimitiveArray, Ref, VM};
+use java_spaghetti::{Arg, ByteArray, Env, Global, Local, Null, ObjectArray, PrimitiveArray, Ref, VM};
 use tracing::{debug, warn};
 use uuid::Uuid;
 
 use super::bindings::android::bluetooth::le::{
-    BluetoothLeScanner, ScanCallback, ScanResult, ScanSettings, ScanSettings_Builder,
+    AdvertiseData_Builder, BluetoothLeAdvertiser, BluetoothLeScanner, ScanCallback, ScanResult, ScanSettings,
+    ScanSettings_Builder,
 };
 use super::bindings::android::bluetooth::{BluetoothAdapter, BluetoothGattCallback, BluetoothManager};
 use super::bindings::android::content::Context;
@@ -17,10 +20,15 @@ use super::bindings::android::os::ParcelUuid;
 use super::bindings::java::lang::{Class, String as JString};
 use super::bindings::java::util::Map_Entry;
 use super::device::DeviceImpl;
+use super::utils::*;
 use super::{JavaIterator, OptionExt};
+use crate::android::bindings::android::bluetooth::le::{
+    AdvertisingSetCallback, AdvertisingSetParameters, AdvertisingSetParameters_Builder, ScanFilter_Builder,
+};
 use crate::android::bindings::android::bluetooth::{
     BluetoothGatt, BluetoothGattCharacteristic, BluetoothGattDescriptor,
 };
+use crate::android::bindings::java::util::{Arrays, List};
 use crate::error::ErrorKind;
 use crate::util::defer;
 use crate::{
@@ -28,11 +36,15 @@ use crate::{
     Result,
 };
 
+mod ad_set_callback_proxy;
+pub use ad_set_callback_proxy::*;
+
 struct AdapterInner {
     context: Global<Context>,
     manager: Global<BluetoothManager>,
     adapter: Global<BluetoothAdapter>,
     le_scanner: Global<BluetoothLeScanner>,
+    le_advertiser: Global<BluetoothLeAdvertiser>,
 }
 
 #[derive(Clone)]
@@ -83,18 +95,20 @@ impl AdapterImpl {
             vm.with_env(|env| {
                 let context = context.as_local(env);
                 let class: Local<Class> =
-                    unsafe { Local::from_raw(env, env.require_class(c"android/bluetooth/BluetoothManager")) };
+                    Local::from_raw(env, env.require_class(c"android/bluetooth/BluetoothManager"));
                 let manager: Local<BluetoothManager> =
                     context.getSystemService_Class(class).unwrap().unwrap().cast().unwrap();
 
                 let adapter = manager.getAdapter()?.non_null()?;
                 let le_scanner = adapter.getBluetoothLeScanner()?.non_null()?;
+                let le_advertiser = adapter.getBluetoothLeAdvertiser()?.non_null()?;
 
                 Ok(Self {
                     inner: Arc::new(AdapterInner {
                         context: context.as_global(),
                         adapter: adapter.as_global(),
                         le_scanner: le_scanner.as_global(),
+                        le_advertiser: le_advertiser.as_global(),
                         manager: manager.as_global(),
                     }),
                 })
@@ -144,7 +158,7 @@ impl AdapterImpl {
 
     pub async fn scan<'a>(
         &'a self,
-        _services: &'a [Uuid],
+        services: &'a [Uuid],
     ) -> Result<impl Stream<Item = AdvertisingDevice> + Send + Unpin + 'a> {
         let (start_receiver, stream) = self.inner.manager.vm().with_env(|env| {
             let (start_sender, start_receiver) = async_channel::bounded(1);
@@ -159,10 +173,23 @@ impl AdapterImpl {
 
             let callback_global = callback.as_global();
             let scanner = self.inner.le_scanner.as_ref(env);
+
+            let scan_filters_iter = services.iter().map(|service| {
+                let parcel_uuid = uuid_to_parcel_uuid(env, *service).unwrap();
+                let scan_filter_builder = ScanFilter_Builder::new(env).unwrap();
+                let _ = scan_filter_builder.setServiceUuid_ParcelUuid(parcel_uuid);
+                let scan_filter = scan_filter_builder.build().unwrap().unwrap();
+                scan_filter
+            });
+            let scan_filters_arr = ObjectArray::new_from(env, scan_filters_iter);
+            let scan_filters_list = Arrays::asList(env, scan_filters_arr)?.unwrap();
+
             let settings = ScanSettings_Builder::new(env)?;
+
             settings.setScanMode(ScanSettings::SCAN_MODE_LOW_LATENCY)?;
             let settings = settings.build()?.non_null()?;
-            scanner.startScan_List_ScanSettings_ScanCallback(Null, settings, callback)?;
+
+            scanner.startScan_List_ScanSettings_ScanCallback(scan_filters_list, settings, callback)?;
 
             let guard = defer(move || {
                 self.inner.manager.vm().with_env(|env| {
@@ -185,13 +212,76 @@ impl AdapterImpl {
         })?;
 
         // Wait for scan started or failed.
-        match start_receiver.recv().await {
+        let out = match start_receiver.recv().await {
             Ok(Ok(())) => Ok(stream),
             Ok(Err(e)) => Err(e),
             Err(e) => Err(Error::new(
                 ErrorKind::Internal,
                 None,
                 format!("receiving failed while waiting for start: {e:?}"),
+            )),
+        };
+
+        out
+    }
+
+    pub async fn advertise<'a>(&'a self, advertisement_data: AdvertisementData) -> Result<AdHandle> {
+        let AdvertisementData {
+            local_name,
+            manufacturer_data,
+            services,
+            service_data,
+            tx_power_level,
+            is_connectable,
+        } = advertisement_data;
+
+        let (start_receiver, cb) = self.inner.manager.vm().with_env(|env| -> Result<_>  {
+            let advertiser = self.inner.le_advertiser.as_ref(env);
+
+            let ad_data_builder_local = AdvertiseData_Builder::new(env)?;
+            let ad_data_builder = ad_data_builder_local.as_ref();
+
+            // TODO local_name  // disregarded, as you can't override name, it's provided by Android
+            let _ = ad_data_builder.setIncludeDeviceName(true);
+
+            for service in services {
+                let _ = ad_data_builder.addServiceUuid(uuid_to_parcel_uuid(env, service)?);
+            }
+
+            let ad_data = ad_data_builder.build()?.unwrap();
+
+            let ad_set_params_builder = AdvertisingSetParameters_Builder::new(env)?;
+            let _ = ad_set_params_builder.setLegacyMode(true);
+            let _ = ad_set_params_builder.setInterval(AdvertisingSetParameters::INTERVAL_HIGH);
+            let _ = ad_set_params_builder.setTxPowerLevel(AdvertisingSetParameters::TX_POWER_HIGH);
+
+            let ad_set_params = ad_set_params_builder.build()?.unwrap();
+
+            let (start_sender, start_receiver) = async_channel::bounded(1);
+            let ad_callback =
+                AdvertisingSetCallback::new_proxy(env, Arc::new(AdvertisingSetCallbackProxy { start_sender }))?;
+            let ad_callback_global = ad_callback.as_global();
+
+            advertiser.startAdvertisingSet_AdvertisingSetParameters_AdvertiseData_AdvertiseData_PeriodicAdvertisingParameters_AdvertiseData_AdvertisingSetCallback(
+                ad_set_params,
+                ad_data,
+                Null,
+                Null,
+                Null,
+                &ad_callback_global,
+            )?;
+
+            Ok((start_receiver, ad_callback_global))
+        })?;
+
+        match start_receiver.recv().await {
+            Ok(true) => {
+                Ok(AdHandle::new(self.inner.le_advertiser.clone(), cb))
+            }
+            _ => Err(Error::new(
+                ErrorKind::Internal,
+                None,
+                format!("BLE: Advertisement registration failed"),
             )),
         }
     }

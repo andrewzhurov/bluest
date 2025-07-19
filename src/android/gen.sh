@@ -8,4 +8,4 @@ if [[ -z "$ANDROID_HOME" ]] then
 fi
 
 java-spaghetti-gen generate
-rustfmt bindings.rs --edition 2021
+rustfmt --edition 2021 bindings.rs

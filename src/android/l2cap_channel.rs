@@ -1,13 +1,14 @@
 #![cfg(feature = "l2cap")]
 
 use std::sync::Arc;
-use std::{fmt, slice, thread};
+use std::{fmt, thread};
 
 use async_channel::{Receiver, Sender, TryRecvError, TrySendError};
 use java_spaghetti::{ByteArray, Global, Local, PrimitiveArray};
 use tracing::{debug, warn};
 
 use super::bindings::android::bluetooth::{BluetoothDevice, BluetoothSocket};
+use super::utils::*;
 use super::OptionExt;
 use crate::error::ErrorKind;
 use crate::{Error, Result};
@@ -222,18 +223,4 @@ impl fmt::Debug for L2capChannelWriter {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("L2capChannelWriter")
     }
-}
-
-fn u8toi8(slice: &[u8]) -> &[i8] {
-    let len = slice.len();
-    let data = slice.as_ptr() as *const i8;
-    // safety: any bit pattern is valid for u8 and i8, so transmuting them is fine.
-    unsafe { slice::from_raw_parts(data, len) }
-}
-
-fn u8toi8_mut(slice: &mut [u8]) -> &mut [i8] {
-    let len = slice.len();
-    let data = slice.as_mut_ptr() as *mut i8;
-    // safety: any bit pattern is valid for u8 and i8, so transmuting them is fine.
-    unsafe { slice::from_raw_parts_mut(data, len) }
 }

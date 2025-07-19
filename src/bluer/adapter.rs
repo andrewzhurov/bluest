@@ -1,11 +1,15 @@
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
+use bluer::adv::{Advertisement, AdvertisementHandle};
 use bluer::AdapterProperty;
 use futures_core::Stream;
 use futures_lite::StreamExt;
 
 use crate::error::ErrorKind;
-use crate::{AdapterEvent, AdvertisingDevice, ConnectionEvent, Device, DeviceId, Error, Result, Uuid};
+use crate::{
+    AdapterEvent, AdvertisementData, AdvertisingDevice, ConnectionEvent, Device, DeviceId, Error, Result, Uuid,
+};
 
 #[derive(Default)]
 pub struct AdapterConfig {
@@ -35,6 +39,9 @@ impl std::hash::Hash for AdapterImpl {
         self.inner.name().hash(state);
     }
 }
+
+/// Dropping this handle will stop advertising.
+pub struct AdHandle(AdvertisementHandle);
 
 impl AdapterImpl {
     /// Creates an interface to the default Bluetooth adapter for the system
@@ -167,6 +174,29 @@ impl AdapterImpl {
             .filter(|x: &AdvertisingDevice| {
                 services.is_empty() || x.adv_data.services.iter().any(|y| services.contains(y))
             }))
+    }
+
+    pub async fn advertise(&self, ad_data: AdvertisementData) -> Result<AdHandle> {
+        let adapter = &self.inner;
+
+        let mut manufacturer_data = BTreeMap::new();
+        if let Some(ad_manufacturer_data) = ad_data.manufacturer_data {
+            manufacturer_data.insert(ad_manufacturer_data.company_id, ad_manufacturer_data.data);
+        }
+
+        let le_advertisement = Advertisement {
+            advertisement_type: bluer::adv::Type::Peripheral,
+            local_name: ad_data.local_name,
+            manufacturer_data,
+            service_uuids: ad_data.services.into_iter().collect(),
+            service_data: ad_data.service_data.into_iter().collect(),
+            tx_power: ad_data.tx_power_level,
+            discoverable: Some(true),
+            ..Default::default()
+        };
+
+        let handle = adapter.advertise(le_advertisement).await?;
+        Ok(AdHandle(handle))
     }
 
     /// Finds Bluetooth devices providing any service in `services`.

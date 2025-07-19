@@ -1659,6 +1659,255 @@ pub mod android {
                 #[doc = "public static final [ADVERTISE_SUCCESS](https://developer.android.com/reference/android/bluetooth/le/AdvertisingSetCallback.html#ADVERTISE_SUCCESS)"]
                 pub const ADVERTISE_SUCCESS: i32 = 0;
             }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onAdvertisingSetStarted__JLandroid_bluetooth_le_AdvertisingSet_2II<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+                arg2: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onAdvertisingSetStarted(__jni_env, arg0.into_ref(__jni_env), arg1, arg2) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onAdvertisingSetStopped__JLandroid_bluetooth_le_AdvertisingSet_2<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onAdvertisingSetStopped(__jni_env, arg0.into_ref(__jni_env)) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onAdvertisingEnabled__JLandroid_bluetooth_le_AdvertisingSet_2ZI<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: bool,
+                arg2: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onAdvertisingEnabled(__jni_env, arg0.into_ref(__jni_env), arg1, arg2) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onAdvertisingDataSet__JLandroid_bluetooth_le_AdvertisingSet_2I<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onAdvertisingDataSet(__jni_env, arg0.into_ref(__jni_env), arg1) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onScanResponseDataSet__JLandroid_bluetooth_le_AdvertisingSet_2I<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onScanResponseDataSet(__jni_env, arg0.into_ref(__jni_env), arg1) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onAdvertisingParametersUpdated__JLandroid_bluetooth_le_AdvertisingSet_2II<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+                arg2: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onAdvertisingParametersUpdated(__jni_env, arg0.into_ref(__jni_env), arg1, arg2) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onPeriodicAdvertisingParametersUpdated__JLandroid_bluetooth_le_AdvertisingSet_2I<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onPeriodicAdvertisingParametersUpdated(__jni_env, arg0.into_ref(__jni_env), arg1) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onPeriodicAdvertisingDataSet__JLandroid_bluetooth_le_AdvertisingSet_2I<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onPeriodicAdvertisingDataSet(__jni_env, arg0.into_ref(__jni_env), arg1) }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1onPeriodicAdvertisingEnabled__JLandroid_bluetooth_le_AdvertisingSet_2ZI<
+                'env,
+            >(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                _class: *mut (),
+                ptr: i64,
+                arg0: ::java_spaghetti::Arg<AdvertisingSet>,
+                arg1: bool,
+                arg2: i32,
+            ) -> () {
+                let ptr: *const std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance(ptr as usize);
+                unsafe { (*ptr).onPeriodicAdvertisingEnabled(__jni_env, arg0.into_ref(__jni_env), arg1, arg2) }
+            }
+            pub trait AdvertisingSetCallbackProxy: ::std::marker::Send + ::std::marker::Sync + 'static {
+                fn onAdvertisingSetStarted<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                    arg2: i32,
+                ) -> () {
+                }
+                fn onAdvertisingSetStopped<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                ) -> () {
+                }
+                fn onAdvertisingEnabled<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: bool,
+                    arg2: i32,
+                ) -> () {
+                }
+                fn onAdvertisingDataSet<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                ) -> () {
+                }
+                fn onScanResponseDataSet<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                ) -> () {
+                }
+                fn onAdvertisingParametersUpdated<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                    arg2: i32,
+                ) -> () {
+                }
+                fn onPeriodicAdvertisingParametersUpdated<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                ) -> () {
+                }
+                fn onPeriodicAdvertisingDataSet<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: i32,
+                ) -> () {
+                }
+                fn onPeriodicAdvertisingEnabled<'env>(
+                    &self,
+                    env: ::java_spaghetti::Env<'env>,
+                    arg0: ::std::option::Option<::java_spaghetti::Ref<'env, AdvertisingSet>>,
+                    arg1: bool,
+                    arg2: i32,
+                ) -> () {
+                }
+            }
+            #[unsafe(no_mangle)]
+            extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_AdvertisingSetCallback_native_1finalize__J(
+                __jni_env: ::java_spaghetti::Env<'_>,
+                _class: *mut (),
+                ptr: i64,
+            ) {
+                let ptr: *mut std::sync::Arc<dyn AdvertisingSetCallbackProxy> =
+                    ::std::ptr::with_exposed_provenance_mut(ptr as usize);
+                let _ = unsafe { Box::from_raw(ptr) };
+            }
+            impl AdvertisingSetCallback {
+                pub fn new_proxy<'env>(
+                    env: ::java_spaghetti::Env<'env>,
+                    proxy: ::std::sync::Arc<dyn AdvertisingSetCallbackProxy>,
+                ) -> Result<
+                    ::java_spaghetti::Local<'env, Self>,
+                    ::java_spaghetti::Local<'env, super::super::super::java::lang::Throwable>,
+                > {
+                    static __CLASS: ::std::sync::OnceLock<
+                        ::java_spaghetti::Global<super::super::super::java::lang::Object>,
+                    > = ::std::sync::OnceLock::new();
+                    let __jni_class = __CLASS
+                        .get_or_init(|| unsafe {
+                            ::java_spaghetti::Local::from_raw(
+                                env,
+                                env.require_class(
+                                    c"com/github/alexmoon/bluest/proxy/android/bluetooth/le/AdvertisingSetCallback",
+                                ),
+                            )
+                            .as_global()
+                        })
+                        .as_raw();
+                    let b = ::std::boxed::Box::new(proxy);
+                    let ptr = ::std::boxed::Box::into_raw(b);
+                    static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                    unsafe {
+                        let __jni_args = [::java_spaghetti::sys::jvalue {
+                            j: ptr.expose_provenance() as i64,
+                        }];
+                        let __jni_method = __METHOD
+                            .get_or_init(|| {
+                                ::java_spaghetti::JMethodID::from_raw(env.require_method(
+                                    __jni_class,
+                                    c"<init>",
+                                    c"(J)V",
+                                ))
+                            })
+                            .as_raw();
+                        env.new_object_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                    }
+                }
+            }
             #[doc = "final class [AdvertisingSetParameters](https://developer.android.com/reference/android/bluetooth/le/AdvertisingSetParameters.html)"]
             pub enum AdvertisingSetParameters {}
             unsafe impl ::java_spaghetti::ReferenceType for AdvertisingSetParameters {}
@@ -3006,13 +3255,15 @@ pub mod android {
                     env: ::java_spaghetti::Env<'env>,
                     arg0: i32,
                     arg1: ::std::option::Option<::java_spaghetti::Ref<'env, ScanResult>>,
-                ) -> ();
+                ) -> () {
+                }
                 fn onBatchScanResults<'env>(
                     &self,
                     env: ::java_spaghetti::Env<'env>,
                     arg0: ::std::option::Option<::java_spaghetti::Ref<'env, super::super::super::java::util::List>>,
-                ) -> ();
-                fn onScanFailed<'env>(&self, env: ::java_spaghetti::Env<'env>, arg0: i32) -> ();
+                ) -> () {
+                }
+                fn onScanFailed<'env>(&self, env: ::java_spaghetti::Env<'env>, arg0: i32) -> () {}
             }
             #[unsafe(no_mangle)]
             extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_le_ScanCallback_native_1finalize__J(
@@ -11626,7 +11877,8 @@ pub mod android {
                 arg1: i32,
                 arg2: i32,
                 arg3: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onPhyRead<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
@@ -11634,27 +11886,31 @@ pub mod android {
                 arg1: i32,
                 arg2: i32,
                 arg3: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onConnectionStateChange<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: i32,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onServicesDiscovered<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onCharacteristicRead_BluetoothGatt_BluetoothGattCharacteristic_int<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattCharacteristic>>,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onCharacteristicRead_BluetoothGatt_BluetoothGattCharacteristic_byte_array_int<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
@@ -11662,34 +11918,39 @@ pub mod android {
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattCharacteristic>>,
                 arg2: ::std::option::Option<::java_spaghetti::Ref<'env, ::java_spaghetti::ByteArray>>,
                 arg3: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onCharacteristicWrite<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattCharacteristic>>,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onCharacteristicChanged_BluetoothGatt_BluetoothGattCharacteristic<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattCharacteristic>>,
-            ) -> ();
+            ) -> () {
+            }
             fn onCharacteristicChanged_BluetoothGatt_BluetoothGattCharacteristic_byte_array<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattCharacteristic>>,
                 arg2: ::std::option::Option<::java_spaghetti::Ref<'env, ::java_spaghetti::ByteArray>>,
-            ) -> ();
+            ) -> () {
+            }
             fn onDescriptorRead_BluetoothGatt_BluetoothGattDescriptor_int<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattDescriptor>>,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onDescriptorRead_BluetoothGatt_BluetoothGattDescriptor_int_byte_array<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
@@ -11697,39 +11958,45 @@ pub mod android {
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattDescriptor>>,
                 arg2: i32,
                 arg3: ::std::option::Option<::java_spaghetti::Ref<'env, ::java_spaghetti::ByteArray>>,
-            ) -> ();
+            ) -> () {
+            }
             fn onDescriptorWrite<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGattDescriptor>>,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onReliableWriteCompleted<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onReadRemoteRssi<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: i32,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onMtuChanged<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
                 arg1: i32,
                 arg2: i32,
-            ) -> ();
+            ) -> () {
+            }
             fn onServiceChanged<'env>(
                 &self,
                 env: ::java_spaghetti::Env<'env>,
                 arg0: ::std::option::Option<::java_spaghetti::Ref<'env, BluetoothGatt>>,
-            ) -> ();
+            ) -> () {
+            }
         }
         #[unsafe(no_mangle)]
         extern "system" fn Java_com_github_alexmoon_bluest_proxy_android_bluetooth_BluetoothGattCallback_native_1finalize__J(
@@ -17730,6 +17997,30 @@ pub mod android {
                     __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
                 }
             }
+            #[doc = "[getClassLoader](https://developer.android.com/reference/android/content/Context.html#getClassLoader())"]
+            pub fn getClassLoader<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::super::java::lang::ClassLoader>>,
+                ::java_spaghetti::Local<'env, super::super::java::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"getClassLoader",
+                                c"()Ljava/lang/ClassLoader;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
             #[doc = "[getPackageName](https://developer.android.com/reference/android/content/Context.html#getPackageName())"]
             pub fn getPackageName<'env>(
                 self: &::java_spaghetti::Ref<'env, Self>,
@@ -19092,6 +19383,30 @@ pub mod android {
                         })
                         .as_raw();
                     __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "[getClassLoader](https://developer.android.com/reference/android/content/ContextWrapper.html#getClassLoader())"]
+            pub fn getClassLoader<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::super::java::lang::ClassLoader>>,
+                ::java_spaghetti::Local<'env, super::super::java::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"getClassLoader",
+                                c"()Ljava/lang/ClassLoader;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
                 }
             }
             #[doc = "[getPackageName](https://developer.android.com/reference/android/content/ContextWrapper.html#getPackageName())"]
@@ -21524,6 +21839,36 @@ pub mod java {
                     __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
                 }
             }
+            #[doc = "forName"]
+            pub fn forName_String_boolean_ClassLoader<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+                arg1: bool,
+                arg2: impl ::java_spaghetti::AsArg<ClassLoader>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, Class>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"forName",
+                                c"(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
             #[doc = "newInstance"]
             #[deprecated]
             pub fn newInstance<'env>(
@@ -21716,6 +22061,30 @@ pub mod java {
                                 __jni_class,
                                 c"getName",
                                 c"()Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "getClassLoader"]
+            pub fn getClassLoader<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ClassLoader>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"getClassLoader",
+                                c"()Ljava/lang/ClassLoader;",
                             ))
                         })
                         .as_raw();
@@ -22463,6 +22832,242 @@ pub mod java {
                         })
                         .as_raw();
                     __jni_env.call_boolean_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+        }
+        #[doc = "class java/lang/ClassLoader"]
+        pub enum ClassLoader {}
+        unsafe impl ::java_spaghetti::ReferenceType for ClassLoader {}
+        unsafe impl ::java_spaghetti::JniType for ClassLoader {
+            fn static_with_jni_type<R>(callback: impl FnOnce(&::std::ffi::CStr) -> R) -> R {
+                callback(c"java/lang/ClassLoader")
+            }
+        }
+        unsafe impl ::java_spaghetti::AssignableTo<Object> for ClassLoader {}
+        impl ClassLoader {
+            fn __class_global_ref(__jni_env: ::java_spaghetti::Env) -> ::java_spaghetti::sys::jobject {
+                static __CLASS: ::std::sync::OnceLock<::java_spaghetti::Global<Object>> = ::std::sync::OnceLock::new();
+                __CLASS
+                    .get_or_init(|| unsafe {
+                        ::java_spaghetti::Local::from_raw(__jni_env, __jni_env.require_class(c"java/lang/ClassLoader"))
+                            .as_global()
+                    })
+                    .as_raw()
+            }
+            #[doc = "loadClass"]
+            pub fn loadClass<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, Class>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"loadClass",
+                                c"(Ljava/lang/String;)Ljava/lang/Class;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "getResourceAsStream"]
+            pub fn getResourceAsStream<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::io::InputStream>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"getResourceAsStream",
+                                c"(Ljava/lang/String;)Ljava/io/InputStream;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "getSystemResourceAsStream"]
+            pub fn getSystemResourceAsStream<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::io::InputStream>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"getSystemResourceAsStream",
+                                c"(Ljava/lang/String;)Ljava/io/InputStream;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "getParent"]
+            pub fn getParent<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ClassLoader>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"getParent",
+                                c"()Ljava/lang/ClassLoader;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_object_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "getSystemClassLoader"]
+            pub fn getSystemClassLoader<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ClassLoader>>,
+                ::java_spaghetti::Local<'env, Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"getSystemClassLoader",
+                                c"()Ljava/lang/ClassLoader;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "setDefaultAssertionStatus"]
+            pub fn setDefaultAssertionStatus<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+                arg0: bool,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"setDefaultAssertionStatus",
+                                c"(Z)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "setPackageAssertionStatus"]
+            pub fn setPackageAssertionStatus<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+                arg1: bool,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"setPackageAssertionStatus",
+                                c"(Ljava/lang/String;Z)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "setClassAssertionStatus"]
+            pub fn setClassAssertionStatus<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+                arg0: impl ::java_spaghetti::AsArg<String>,
+                arg1: bool,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"setClassAssertionStatus",
+                                c"(Ljava/lang/String;Z)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "clearAssertionStatus"]
+            pub fn clearAssertionStatus<'env>(
+                self: &::java_spaghetti::Ref<'env, Self>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [];
+                    let __jni_env = self.env();
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_method(
+                                __jni_class,
+                                c"clearAssertionStatus",
+                                c"()V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_void_method_a(self.as_raw(), __jni_method, __jni_args.as_ptr())
                 }
             }
         }
@@ -25232,6 +25837,4558 @@ pub mod java {
     }
 
     pub mod util {
+        #[doc = "class java/util/Arrays"]
+        pub enum Arrays {}
+        unsafe impl ::java_spaghetti::ReferenceType for Arrays {}
+        unsafe impl ::java_spaghetti::JniType for Arrays {
+            fn static_with_jni_type<R>(callback: impl FnOnce(&::std::ffi::CStr) -> R) -> R {
+                callback(c"java/util/Arrays")
+            }
+        }
+        unsafe impl ::java_spaghetti::AssignableTo<super::lang::Object> for Arrays {}
+        impl Arrays {
+            fn __class_global_ref(__jni_env: ::java_spaghetti::Env) -> ::java_spaghetti::sys::jobject {
+                static __CLASS: ::std::sync::OnceLock<::java_spaghetti::Global<super::lang::Object>> =
+                    ::std::sync::OnceLock::new();
+                __CLASS
+                    .get_or_init(|| unsafe {
+                        ::java_spaghetti::Local::from_raw(__jni_env, __jni_env.require_class(c"java/util/Arrays"))
+                            .as_global()
+                    })
+                    .as_raw()
+            }
+            #[doc = "sort"]
+            pub fn sort_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([I)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([III)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([J)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([JII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([S)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([SII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([C)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([CII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([B)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([BII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([F)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([FII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([D)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([DII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([B)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([BII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([C)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([CII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([S)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([SII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([I)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([III)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([J)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([JII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([F)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([FII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([D)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "parallelSort"]
+            pub fn parallelSort_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"parallelSort",
+                                c"([DII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_Object_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([Ljava/lang/Object;)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "sort"]
+            pub fn sort_Object_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"sort",
+                                c"([Ljava/lang/Object;II)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_long_array_long<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i64,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([JJ)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_long_array_int_int_long<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i64,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([JIIJ)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_int_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([II)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_int_array_int_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([IIII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_short_array_short<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i16,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([SS)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_short_array_int_int_short<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i16,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([SIIS)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_char_array_char<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: u16,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([CC)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_char_array_int_int_char<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: u16,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([CIIC)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_byte_array_byte<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i8,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([BB)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_byte_array_int_int_byte<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i8,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([BIIB)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_double_array_double<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: f64,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([DD)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_double_array_int_int_double<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: f64,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([DIID)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_float_array_float<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: f32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([FF)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_float_array_int_int_float<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: f32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([FIIF)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_Object_array_Object<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: impl ::java_spaghetti::AsArg<super::lang::Object>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([Ljava/lang/Object;Ljava/lang/Object;)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "binarySearch"]
+            pub fn binarySearch_Object_array_int_int_Object<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<super::lang::Object>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"binarySearch",
+                                c"([Ljava/lang/Object;IILjava/lang/Object;)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_long_array_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([J[J)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_long_array_int_int_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([JII[JII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_int_array_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([I[I)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_int_array_int_int_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([III[III)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_short_array_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([S[S)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_short_array_int_int_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([SII[SII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_char_array_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([C[C)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_char_array_int_int_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([CII[CII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_byte_array_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([B[B)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_byte_array_int_int_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([BII[BII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_boolean_array_boolean_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([Z[Z)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_boolean_array_int_int_boolean_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([ZII[ZII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_double_array_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([D[D)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_double_array_int_int_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([DII[DII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_float_array_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([F[F)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_float_array_int_int_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([FII[FII)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_Object_array_Object_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([Ljava/lang/Object;[Ljava/lang/Object;)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "equals"]
+            pub fn equals_Object_array_int_int_Object_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"equals",
+                                c"([Ljava/lang/Object;II[Ljava/lang/Object;II)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_long_array_long<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i64,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([JJ)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_long_array_int_int_long<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i64,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([JIIJ)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_int_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([II)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_int_array_int_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([IIII)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_short_array_short<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i16,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([SS)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_short_array_int_int_short<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i16,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([SIIS)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_char_array_char<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: u16,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([CC)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_char_array_int_int_char<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: u16,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([CIIC)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_byte_array_byte<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i8,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([BB)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_byte_array_int_int_byte<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: i8,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([BIIB)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_boolean_array_boolean<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: bool,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([ZZ)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_boolean_array_int_int_boolean<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: bool,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([ZIIZ)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_double_array_double<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: f64,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([DD)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_double_array_int_int_double<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: f64,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([DIID)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_float_array_float<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: f32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([FF)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_float_array_int_int_float<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: f32,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([FIIF)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_Object_array_Object<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: impl ::java_spaghetti::AsArg<super::lang::Object>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([Ljava/lang/Object;Ljava/lang/Object;)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "fill"]
+            pub fn fill_Object_array_int_int_Object<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<super::lang::Object>,
+            ) -> ::std::result::Result<(), ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"fill",
+                                c"([Ljava/lang/Object;IILjava/lang/Object;)V",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_void_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_Object_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<
+                    ::java_spaghetti::Local<
+                        'env,
+                        ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                    >,
+                >,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([Ljava/lang/Object;I)[Ljava/lang/Object;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_Object_array_int_Class<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: impl ::java_spaghetti::AsArg<super::lang::Class>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<
+                    ::java_spaghetti::Local<
+                        'env,
+                        ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                    >,
+                >,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([Ljava/lang/Object;ILjava/lang/Class;)[Ljava/lang/Object;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_byte_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::ByteArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([BI)[B",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_short_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::ShortArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([SI)[S",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_int_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::IntArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([II)[I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_long_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::LongArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([JI)[J",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_char_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::CharArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([CI)[C",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_float_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::FloatArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([FI)[F",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_double_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::DoubleArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([DI)[D",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOf"]
+            pub fn copyOf_boolean_array_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::BooleanArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOf",
+                                c"([ZI)[Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_Object_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<
+                    ::java_spaghetti::Local<
+                        'env,
+                        ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                    >,
+                >,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([Ljava/lang/Object;II)[Ljava/lang/Object;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_Object_array_int_int_Class<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<super::lang::Class>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<
+                    ::java_spaghetti::Local<
+                        'env,
+                        ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                    >,
+                >,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([Ljava/lang/Object;IILjava/lang/Class;)[Ljava/lang/Object;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::ByteArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([BII)[B",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::ShortArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([SII)[S",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::IntArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([III)[I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::LongArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([JII)[J",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::CharArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([CII)[C",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::FloatArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([FII)[F",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::DoubleArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([DII)[D",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "copyOfRange"]
+            pub fn copyOfRange_boolean_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+                arg2: i32,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, ::java_spaghetti::BooleanArray>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"copyOfRange",
+                                c"([ZII)[Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "asList"]
+            pub fn asList<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, List>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"asList",
+                                c"([Ljava/lang/Object;)Ljava/util/List;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([J)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([I)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([S)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([C)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([B)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_boolean_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([Z)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([F)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([D)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "hashCode"]
+            pub fn hashCode_Object_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"hashCode",
+                                c"([Ljava/lang/Object;)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "deepHashCode"]
+            pub fn deepHashCode<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"deepHashCode",
+                                c"([Ljava/lang/Object;)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "deepEquals"]
+            pub fn deepEquals<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<bool, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"deepEquals",
+                                c"([Ljava/lang/Object;[Ljava/lang/Object;)Z",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_boolean_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([J)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([I)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([S)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([C)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([B)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_boolean_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([Z)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([F)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([D)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "toString"]
+            pub fn toString_Object_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"toString",
+                                c"([Ljava/lang/Object;)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "deepToString"]
+            pub fn deepToString<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<
+                ::std::option::Option<::java_spaghetti::Local<'env, super::lang::String>>,
+                ::java_spaghetti::Local<'env, super::lang::Throwable>,
+            > {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [::java_spaghetti::AsJValue::as_jvalue(&arg0)];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"deepToString",
+                                c"([Ljava/lang/Object;)Ljava/lang/String;",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_object_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_boolean_array_boolean_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([Z[Z)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_boolean_array_int_int_boolean_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([ZII[ZII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_byte_array_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([B[B)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_byte_array_int_int_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([BII[BII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_byte_array_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([B[B)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_byte_array_int_int_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([BII[BII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_short_array_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([S[S)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_short_array_int_int_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([SII[SII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_short_array_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([S[S)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_short_array_int_int_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([SII[SII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_char_array_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([C[C)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_char_array_int_int_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([CII[CII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_int_array_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([I[I)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_int_array_int_int_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([III[III)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_int_array_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([I[I)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_int_array_int_int_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([III[III)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_long_array_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([J[J)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_long_array_int_int_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([JII[JII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_long_array_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([J[J)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compareUnsigned"]
+            pub fn compareUnsigned_long_array_int_int_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compareUnsigned",
+                                c"([JII[JII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_float_array_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([F[F)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_float_array_int_int_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([FII[FII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_double_array_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([D[D)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "compare"]
+            pub fn compare_double_array_int_int_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"compare",
+                                c"([DII[DII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_boolean_array_boolean_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([Z[Z)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_boolean_array_int_int_boolean_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::BooleanArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([ZII[ZII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_byte_array_byte_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([B[B)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_byte_array_int_int_byte_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ByteArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([BII[BII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_char_array_char_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([C[C)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_char_array_int_int_char_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::CharArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([CII[CII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_short_array_short_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([S[S)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_short_array_int_int_short_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::ShortArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([SII[SII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_int_array_int_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([I[I)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_int_array_int_int_int_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::IntArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([III[III)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_long_array_long_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([J[J)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_long_array_int_int_long_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::LongArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([JII[JII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_float_array_float_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([F[F)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_float_array_int_int_float_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::FloatArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([FII[FII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_double_array_double_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([D[D)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_double_array_int_int_double_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<::java_spaghetti::DoubleArray>,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([DII[DII)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_Object_array_Object_array<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([Ljava/lang/Object;[Ljava/lang/Object;)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+            #[doc = "mismatch"]
+            pub fn mismatch_Object_array_int_int_Object_array_int_int<'env>(
+                __jni_env: ::java_spaghetti::Env<'env>,
+                arg0: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg1: i32,
+                arg2: i32,
+                arg3: impl ::java_spaghetti::AsArg<
+                    ::java_spaghetti::ObjectArray<super::lang::Object, super::lang::Throwable>,
+                >,
+                arg4: i32,
+                arg5: i32,
+            ) -> ::std::result::Result<i32, ::java_spaghetti::Local<'env, super::lang::Throwable>> {
+                static __METHOD: ::std::sync::OnceLock<::java_spaghetti::JMethodID> = ::std::sync::OnceLock::new();
+                unsafe {
+                    let __jni_args = [
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg0),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg1),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg2),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg3),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg4),
+                        ::java_spaghetti::AsJValue::as_jvalue(&arg5),
+                    ];
+                    let __jni_class = Self::__class_global_ref(__jni_env);
+                    let __jni_method = __METHOD
+                        .get_or_init(|| {
+                            ::java_spaghetti::JMethodID::from_raw(__jni_env.require_static_method(
+                                __jni_class,
+                                c"mismatch",
+                                c"([Ljava/lang/Object;II[Ljava/lang/Object;II)I",
+                            ))
+                        })
+                        .as_raw();
+                    __jni_env.call_static_int_method_a(__jni_class, __jni_method, __jni_args.as_ptr())
+                }
+            }
+        }
         #[doc = "interface java/util/Iterator"]
         pub enum Iterator {}
         unsafe impl ::java_spaghetti::ReferenceType for Iterator {}

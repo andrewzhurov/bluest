@@ -9,6 +9,7 @@ pub mod descriptor;
 pub mod device;
 pub mod l2cap_channel;
 pub mod service;
+pub mod utils;
 
 pub(crate) mod bindings;
 
@@ -41,8 +42,8 @@ struct JavaIterator<'env>(Local<'env, bindings::java::util::Iterator>);
 impl<'env> Iterator for JavaIterator<'env> {
     type Item = Local<'env, bindings::java::lang::Object>;
     fn next(&mut self) -> Option<Self::Item> {
-        if self.0.hasNext().unwrap() {
-            Some(self.0.next().unwrap().unwrap())
+        if let Ok(m_next_val) = self.0.next() {
+            m_next_val
         } else {
             None
         }
