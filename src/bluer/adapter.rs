@@ -46,7 +46,9 @@ pub struct AdHandle(AdvertisementHandle);
 impl AdapterImpl {
     /// Creates an interface to the default Bluetooth adapter for the system
     pub async fn default() -> Result<Self> {
-        Self::with_config(AdapterConfig::default()).await
+        let adapter_impl = Self::with_config(AdapterConfig::default()).await?;
+        adapter_impl.inner.set_powered(true).await?;
+        Ok(adapter_impl)
     }
 
     /// Creates an interface to the default Bluetooth adapter for the system
@@ -56,9 +58,12 @@ impl AdapterImpl {
             session.adapter(&adapter_name)
         } else {
             session.default_adapter().await
-        };
-        let adapter = adapter.map(|inner| AdapterImpl { inner, session })?;
-        Ok(adapter)
+        }?;
+        adapter.set_powered(true).await?;
+        Ok(AdapterImpl {
+            inner: adapter,
+            session,
+        })
     }
 
     /// A stream of [`AdapterEvent`] which allows the application to identify when the adapter is enabled or disabled.
