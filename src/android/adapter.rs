@@ -1,4 +1,5 @@
 #![allow(unsafe_code)]
+#![allow(missing_docs)]
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -186,7 +187,8 @@ impl AdapterImpl {
 
             let settings = ScanSettings_Builder::new(env)?;
 
-            settings.setScanMode(ScanSettings::SCAN_MODE_LOW_LATENCY)?;
+            // settings.setScanMode(ScanSettings::SCAN_MODE_LOW_LATENCY)?;
+            settings.setScanMode(ScanSettings::SCAN_MODE_LOW_POWER)?;
             let settings = settings.build()?.non_null()?;
 
             scanner.startScan_List_ScanSettings_ScanCallback(scan_filters_list, settings, callback)?;
@@ -212,6 +214,8 @@ impl AdapterImpl {
         })?;
 
         // Wait for scan started or failed.
+        println!("BLE: Waiting for scan result");
+        warn!("BLE: WAITING FOR SCAN RESULT");
         let out = match start_receiver.recv().await {
             Ok(Ok(())) => Ok(stream),
             Ok(Err(e)) => Err(e),
@@ -221,6 +225,8 @@ impl AdapterImpl {
                 format!("receiving failed while waiting for start: {e:?}"),
             )),
         };
+
+        println!("BLE: SCAN FINISHED");
 
         out
     }
@@ -242,26 +248,66 @@ impl AdapterImpl {
             let ad_data_builder = ad_data_builder_local.as_ref();
 
             // TODO local_name  // disregarded, as you can't override name, it's provided by Android
-            let _ = ad_data_builder.setIncludeDeviceName(true);
+            let _ = ad_data_builder.setIncludeDeviceName(false);
+
+            // if let Some(manufacturer_data) = manufacturer_data {
+            //     let _ = ad_data_builder.addManufacturerData(
+            //         manufacturer_data.company_id.into(),
+            //         ByteArray::new_from(env, u8toi8(&manufacturer_data.data)),
+            //     );
+            // }
 
             for service in services {
                 let _ = ad_data_builder.addServiceUuid(uuid_to_parcel_uuid(env, service)?);
             }
 
+            for (service, data) in service_data {
+                let _ = ad_data_builder.addServiceData(
+                    uuid_to_parcel_uuid(env, service)?,
+                    ByteArray::new_from(env, u8toi8(&data)),
+                );
+            }
+
+            // TODO tx_power_level
+            // TODO is_connectable
             let ad_data = ad_data_builder.build()?.unwrap();
 
+            {
+                let ad_data_jstring = ad_data.toString().unwrap().unwrap().to_string().unwrap();
+                println!("ad_data: {ad_data_jstring:?}");
+            }
+
             let ad_set_params_builder = AdvertisingSetParameters_Builder::new(env)?;
-            let _ = ad_set_params_builder.setLegacyMode(true);
+            // for old
+            // let _ = ad_set_params_builder.setConnectable(true);
+            // let _ = ad_set_params_builder.setAnonymous(false); // legacy ads can't be anonymous
+            // let _ = ad_set_params_builder.setScannable(true);
+            // let _ = ad_set_params_builder.setLegacyMode(true)
+
+            let _ = ad_set_params_builder.setConnectable(true);
+            // let _ = ad_set_params_builder.setDiscoverable(true); // not found at run-time on Mi A2 Lite
+            let _ = ad_set_params_builder.setAnonymous(false); // legacy ads can't be anonymous
+            let _ = ad_set_params_builder.setScannable(false);
+            let _ = ad_set_params_builder.setLegacyMode(false);
             let _ = ad_set_params_builder.setInterval(AdvertisingSetParameters::INTERVAL_HIGH);
             let _ = ad_set_params_builder.setTxPowerLevel(AdvertisingSetParameters::TX_POWER_HIGH);
 
             let ad_set_params = ad_set_params_builder.build()?.unwrap();
+
+            // let ad_settings_builder = AdvertiseSettings_Builder::new(env)?;
+            // let _ = ad_settings_builder.setAdvertiseMode(2);
+            // let _ = ad_settings_builder.setConnectable(true);
+            // // let _ = ad_settings_builder.setDiscoverable(true); // API level 34
+            // let _ = ad_settings_builder.setTimeout(0); // no timeout
+            // let _ = ad_settings_builder.setTxPowerLevel(3); // high
+            // let ad_settings = ad_settings_builder.build()?.unwrap();
 
             let (start_sender, start_receiver) = async_channel::bounded(1);
             let ad_callback =
                 AdvertisingSetCallback::new_proxy(env, Arc::new(AdvertisingSetCallbackProxy { start_sender }))?;
             let ad_callback_global = ad_callback.as_global();
 
+            println!("BLE: startAdvertisingSet");
             advertiser.startAdvertisingSet_AdvertisingSetParameters_AdvertiseData_AdvertiseData_PeriodicAdvertisingParameters_AdvertiseData_AdvertisingSetCallback(
                 ad_set_params,
                 ad_data,
@@ -274,8 +320,10 @@ impl AdapterImpl {
             Ok((start_receiver, ad_callback_global))
         })?;
 
+        println!("BLE: waiting for advertisement status");
         match start_receiver.recv().await {
             Ok(true) => {
+                println!("BLE: advertisement registered!");
                 Ok(AdHandle::new(self.inner.le_advertiser.clone(), cb))
             }
             _ => Err(Error::new(
@@ -329,6 +377,17 @@ impl AdapterImpl {
     ) -> Result<impl Stream<Item = ConnectionEvent> + Send + Unpin + 'a> {
         Ok(stream::empty()) // TODO
     }
+
+    // async only to comply with bluer counterpart
+    #[cfg(feature = "l2cap")]
+    pub async fn open_l2cap_channel_listener(
+        &self,
+        secure: bool,
+    ) -> Result<crate::sys::l2cap_channel::L2capChannelListener> {
+        self.inner.adapter.vm().with_env(|env| {
+            crate::sys::l2cap_channel::open_l2cap_channel_listener(self.inner.adapter.as_ref(env), secure)
+        })
+    }
 }
 
 impl PartialEq for AdapterImpl {
@@ -363,6 +422,7 @@ struct ScanCallbackProxy {
 
 impl super::bindings::android::bluetooth::le::ScanCallbackProxy for ScanCallbackProxy {
     fn onScanFailed<'env>(&self, _env: Env<'env>, error_code: i32) -> () {
+        println!("BLE: onScanFailed");
         let e = Error::new(
             ErrorKind::Internal,
             None,
@@ -378,6 +438,7 @@ impl super::bindings::android::bluetooth::le::ScanCallbackProxy for ScanCallback
         env: Env<'env>,
         scan_results: Option<Ref<'env, super::bindings::java::util::List>>,
     ) -> () {
+        println!("BLE: onBatchScanResults");
         let Some(scan_results) = scan_results else {
             warn!("onBatchScanResults: ignoring null scan_results");
             return;
@@ -394,6 +455,7 @@ impl super::bindings::android::bluetooth::le::ScanCallbackProxy for ScanCallback
         _callback_type: i32,
         scan_result: Option<Ref<'env, ScanResult>>,
     ) -> () {
+        println!("BLE: onScanResult");
         let Some(scan_result) = scan_result else {
             warn!("onScanResult: ignoring null scan_result");
             return;
@@ -407,6 +469,7 @@ impl super::bindings::android::bluetooth::le::ScanCallbackProxy for ScanCallback
 
 impl ScanCallbackProxy {
     fn on_scan_result_list(&self, env: Env<'_>, scan_results: &Ref<super::bindings::java::util::List>) -> Result<()> {
+        println!("BLE: on_scan_result_list");
         for scan_result in JavaIterator(scan_results.iterator()?.non_null()?) {
             let scan_result: Local<ScanResult> = scan_result.cast()?;
             self.on_scan_result(env, &scan_result)?;
@@ -415,6 +478,10 @@ impl ScanCallbackProxy {
     }
 
     fn on_scan_result(&self, _env: Env<'_>, scan_result: &Ref<ScanResult>) -> Result<()> {
+        println!(
+            "BLE: on_scan_result, scan_result: {}",
+            scan_result.toString().unwrap().unwrap().to_string().unwrap()
+        );
         let scan_record = scan_result.getScanRecord()?.non_null()?;
         let device = scan_result.getDevice()?.non_null()?;
 

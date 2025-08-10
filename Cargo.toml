@@ -22,15 +22,16 @@ targets = [
 
 [features]
 unstable = []
-l2cap = ["dep:piper", "futures-lite/std", "futures-lite/alloc"]
+l2cap = ["dep:piper", "futures-lite/std", "futures-lite/alloc", "bluer/l2cap"]
 serde = ["dep:serde", "uuid/serde", "bluer/serde"]
+default = ["unstable", "l2cap"]
 
 [dependencies]
 async-trait = "0.1.57"
 futures-core = "0.3.28"
 futures-lite = { version = "1.13.0", default-features = false }
 serde = { version = "1.0.143", optional = true, features = ["derive"] }
-tracing = { version = "0.1.36", default-features = false }
+tracing = { version = "0.1.36", default-features = false, features = ["attributes"] }
 
 [dev-dependencies]
 tokio = { version = "1.20.1", features = ["macros", "rt-multi-thread", "time"] }
@@ -57,12 +58,15 @@ windows = { version = "0.48.0", features = [
 ] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-bluer = { version = "0.16.1", features = ["bluetoothd"] }
+# bluer = { version = "0.16.1", features = ["bluetoothd"] }
+bluer = { path = "../bluer/bluer", features = ["bluetoothd"] }
 tokio = { version = "1.20.1", features = ["rt-multi-thread"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
-java-spaghetti = { git = "https://github.com/Dirbaio/java-spaghetti", rev = "c7668f3cd5f07e2120d7ed008d193c1a4f4295ad" }
-async-channel = "2.2.0"
+# java-spaghetti = { git = "https://github.com/Dirbaio/java-spaghetti", rev = "c7668f3cd5f07e2120d7ed008d193c1a4f4295ad" }
+futures-util = "0.3.28" # for .peek() in L2capChannelListener
+java-spaghetti = { path = "../java-spaghetti/java-spaghetti" }
+async-channel = { version = "2.2.0", features = [] }
 piper = {version = "0.2.4", optional = true}
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]

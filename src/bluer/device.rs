@@ -14,8 +14,8 @@ use crate::{btuuid, AdvertisementData, Device, Error, ManufacturerData, Result, 
 /// A Bluetooth LE device
 #[derive(Debug, Clone)]
 pub struct DeviceImpl {
-    pub(super) inner: Arc<bluer::Device>,
-    session: Arc<bluer::Session>,
+    pub inner: Arc<bluer::Device>,
+    pub session: Arc<bluer::Session>,
 }
 
 impl PartialEq for DeviceImpl {
@@ -294,12 +294,8 @@ impl DeviceImpl {
     }
 
     #[cfg(feature = "l2cap")]
-    pub async fn open_l2cap_channel(
-        &self,
-        _psm: u16,
-        _secure: bool,
-    ) -> std::prelude::v1::Result<(L2capChannelReader, L2capChannelWriter), crate::Error> {
-        Err(ErrorKind::NotSupported.into())
+    pub async fn open_l2cap_channel(&self, psm: u16, secure: bool) -> Result<crate::l2cap_channel::L2capChannel> {
+        super::l2cap_channel::open_l2cap_channel(self.inner.address(), psm, secure).await
     }
 }
 

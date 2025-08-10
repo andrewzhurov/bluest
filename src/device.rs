@@ -11,7 +11,7 @@ use crate::{sys, DeviceId, Error, Result, Service, Uuid};
 
 /// A Bluetooth LE device
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct Device(pub(crate) sys::device::DeviceImpl);
+pub struct Device(pub sys::device::DeviceImpl);
 
 impl std::fmt::Display for Device {
     #[inline]
@@ -25,6 +25,12 @@ impl Device {
     #[inline]
     pub fn id(&self) -> DeviceId {
         self.0.id()
+    }
+
+    /// This device's address
+    #[inline]
+    pub fn addr(&self) -> [u8; 6] {
+        self.0.id().addr()
     }
 
     /// The local name for this device, if available
@@ -159,13 +165,12 @@ impl Device {
     ///
     /// # Platform specific
     ///
-    /// Returns [`NotSupported`][crate::error::ErrorKind::NotSupported] on iOS/MacOS and Linux.
+    /// Returns [`NotSupported`][crate::error::ErrorKind::NotSupported] on iOS/MacOS.
     /// The `l2cap` feature is not available on Windows.
     #[inline]
     #[cfg(feature = "l2cap")]
     pub async fn open_l2cap_channel(&self, psm: u16, secure: bool) -> Result<L2capChannel> {
-        let (reader, writer) = self.0.open_l2cap_channel(psm, secure).await?;
-        Ok(L2capChannel { reader, writer })
+        self.0.open_l2cap_channel(psm, secure).await
     }
 }
 
