@@ -1,13 +1,12 @@
 #![cfg(feature = "l2cap")]
-use std::{
-    pin,
-    task::{Context, Poll},
-};
+use std::pin;
+use std::task::{Context, Poll};
 
 use futures_lite::io::{AsyncRead, AsyncWrite};
 
-use crate::{sys, Result};
+use crate::{Result, sys};
 
+#[allow(unused)]
 pub(crate) const PIPE_CAPACITY: usize = 0x100000; // 1Mb
 
 /// A Bluetooth LE L2CAP Connection-oriented Channel (CoC)

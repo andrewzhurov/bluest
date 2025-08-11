@@ -3,7 +3,7 @@
 use std::io::{Read, Write};
 use std::sync::Arc;
 use std::task::{Context, Poll};
-use std::{fmt, pin, thread};
+use std::{fmt, pin, slice, thread};
 
 use futures_lite::io::{AsyncRead, AsyncWrite, BlockOn};
 use java_spaghetti::{ByteArray, Global, Local, PrimitiveArray};

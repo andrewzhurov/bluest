@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use async_channel::Sender;
 use futures_core::Stream;
-use futures_lite::{stream, StreamExt};
+use futures_lite::{StreamExt, stream};
 use java_spaghetti::{Arg, ByteArray, Env, Global, Local, Null, ObjectArray, PrimitiveArray, Ref, VM};
 use tracing::{debug, warn};
 use uuid::Uuid;
@@ -60,8 +60,8 @@ pub struct AdapterImpl {
 pub struct AdapterConfig {
     /// - `vm` must be a valid JNI `JavaVM` pointer to a VM that will stay alive for the entire duration the `Adapter` or any structs obtained from it are live.
     vm: *mut java_spaghetti::sys::JavaVM,
-    /// - `context` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
-    context: java_spaghetti::sys::jobject,
+    /// - `manager` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
+    manager: java_spaghetti::sys::jobject,
 }
 
 impl AdapterConfig {
@@ -70,34 +70,38 @@ impl AdapterConfig {
     /// # Safety
     ///
     /// - `java_vm` must be a valid JNI `JavaVM` pointer to a VM that will stay alive for the entire duration the `Adapter` or any structs obtained from it are live.
-    /// - `context` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
+    /// - `bluetooth_manager` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
     /// - The `Adapter` takes ownership of the global reference and will delete it with the `DeleteGlobalRef` JNI call when dropped. You must not do that yourself.
-    pub unsafe fn new(java_vm: *mut java_spaghetti::sys::JavaVM, context: java_spaghetti::sys::jobject) -> Self {
-        Self { vm: java_vm, context }
+    pub unsafe fn new(
+        java_vm: *mut java_spaghetti::sys::JavaVM,
+        bluetooth_manager: java_spaghetti::sys::jobject,
+    ) -> Self {
+        Self {
+            vm: java_vm,
+            manager: bluetooth_manager,
+        }
     }
 }
 
 impl AdapterImpl {
-    /// Creates an interface to the default Bluetooth adapter for the system.
+    /// Creates an interface to a Bluetooth adapter.
     ///
     /// # Safety
     ///
     /// In the config object:
     ///
     /// - `vm` must be a valid JNI `JavaVM` pointer to a VM that will stay alive for the entire duration the `Adapter` or any structs obtained from it are live.
-    /// - `context` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
+    /// - `manager` must be a valid global reference to an `android.bluetooth.BluetoothManager` instance, from the `java_vm` VM.
     /// - The `Adapter` takes ownership of the global reference and will delete it with the `DeleteGlobalRef` JNI call when dropped. You must not do that yourself.
     pub async fn with_config(config: AdapterConfig) -> Result<Self> {
         unsafe {
             let vm = VM::from_raw(config.vm);
-            let context: Global<Context> = Global::from_raw(vm, config.context);
+            let manager: Global<BluetoothManager> = Global::from_raw(vm, config.manager);
 
             vm.with_env(|env| {
-                let context = context.as_local(env);
-                let class: Local<Class> =
-                    Local::from_raw(env, env.require_class(c"android/bluetooth/BluetoothManager"));
-                let manager: Local<BluetoothManager> =
-                    context.getSystemService_Class(class).unwrap().unwrap().cast().unwrap();
+                let local_manager = manager.as_ref(env);
+                let adapter = local_manager.getAdapter()?.non_null()?;
+                let le_scanner = adapter.getBluetoothLeScanner()?.non_null()?;
 
                 let adapter = manager.getAdapter()?.non_null()?;
                 let le_scanner = adapter.getBluetoothLeScanner()?.non_null()?;
@@ -275,9 +279,7 @@ impl AdapterImpl {
         })?;
 
         match start_receiver.recv().await {
-            Ok(true) => {
-                Ok(AdHandle::new(self.inner.le_advertiser.clone(), cb))
-            }
+            Ok(true) => Ok(AdHandle::new(self.inner.le_advertiser.clone(), cb)),
             _ => Err(Error::new(
                 ErrorKind::Internal,
                 None,

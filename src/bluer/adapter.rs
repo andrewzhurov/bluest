@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use bluer::adv::{Advertisement, AdvertisementHandle};
 use bluer::AdapterProperty;
+use bluer::adv::{Advertisement, AdvertisementHandle};
 use futures_core::Stream;
 use futures_lite::StreamExt;
 
@@ -15,6 +15,12 @@ use crate::{
 pub struct AdapterConfig {
     /// Name of adapter to use.
     pub adapter_name: Option<String>,
+}
+
+#[derive(Default)]
+pub struct AdapterConfig {
+    /// Name of adapter to use.
+    pub name: Option<String>,
 }
 
 /// The system's Bluetooth adapter interface.
@@ -44,26 +50,16 @@ impl std::hash::Hash for AdapterImpl {
 pub struct AdHandle(AdvertisementHandle);
 
 impl AdapterImpl {
-    /// Creates an interface to the default Bluetooth adapter for the system
-    pub async fn default() -> Result<Self> {
-        let adapter_impl = Self::with_config(AdapterConfig::default()).await?;
-        adapter_impl.inner.set_powered(true).await?;
-        Ok(adapter_impl)
-    }
-
-    /// Creates an interface to the default Bluetooth adapter for the system
+    /// Creates an interface to a Bluetooth adapter using the provided config.
     pub async fn with_config(config: AdapterConfig) -> Result<Self> {
         let session = Arc::new(bluer::Session::new().await?);
-        let adapter = if let Some(adapter_name) = config.adapter_name {
-            session.adapter(&adapter_name)
+        let adapter = if let Some(name) = config.name {
+            session.adapter(&name)
         } else {
             session.default_adapter().await
-        }?;
-        adapter.set_powered(true).await?;
-        Ok(AdapterImpl {
-            inner: adapter,
-            session,
-        })
+        };
+        let adapter = adapter.map(|inner| AdapterImpl { inner, session })?;
+        Ok(adapter)
     }
 
     /// A stream of [`AdapterEvent`] which allows the application to identify when the adapter is enabled or disabled.
