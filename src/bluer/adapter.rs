@@ -273,4 +273,13 @@ impl AdapterImpl {
             _ => None,
         }))
     }
+
+    #[cfg(feature = "l2cap")]
+    /// Returns dynamically assigned PSM and a pollable Stream of opened l2cap channels (their read and write halves)
+    pub async fn open_l2cap_channel_listener(
+        &self,
+        secure: bool,
+    ) -> Result<crate::sys::l2cap_channel::L2capChannelListener> {
+        crate::sys::l2cap_channel::open_l2cap_channel_listener(self.session.clone(), self.inner.clone(), secure).await
+    }
 }
