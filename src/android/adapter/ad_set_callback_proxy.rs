@@ -41,9 +41,9 @@ impl Drop for AdHandle {
 impl crate::android::bindings::android::bluetooth::le::AdvertisingSetCallbackProxy for AdvertisingSetCallbackProxy {
     fn onAdvertisingSetStarted<'env>(
         &self,
-        env: Env<'env>,
-        arg0: Option<Ref<'env, AdvertisingSet>>,
-        arg1: i32,
+        _env: Env<'env>,
+        _arg0: Option<Ref<'env, AdvertisingSet>>,
+        _arg1: i32,
         status: i32,
     ) -> () {
         // don't want to bother with Error types here

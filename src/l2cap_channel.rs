@@ -19,13 +19,13 @@ pub struct L2capChannel {
 /// Reader half of a L2CAP Connection-oriented Channel (CoC)
 #[derive(Debug)]
 pub struct L2capChannelReader {
-    reader: sys::l2cap_channel::L2capChannelReader,
+    pub(crate) reader: sys::l2cap_channel::L2capChannelReader,
 }
 
 /// Writerhalf of a L2CAP Connection-oriented Channel (CoC)
 #[derive(Debug)]
 pub struct L2capChannelWriter {
-    writer: sys::l2cap_channel::L2capChannelWriter,
+    pub(crate) writer: sys::l2cap_channel::L2capChannelWriter,
 }
 
 impl L2capChannel {
@@ -37,7 +37,8 @@ impl L2capChannel {
     /// you don't need to call this explicitly.
     #[inline]
     pub async fn close(&mut self) -> Result<()> {
-        self.writer.close().await
+        self.writer.close().await?;
+        self.reader.close().await
     }
 
     /// Split the channel into read and write halves.

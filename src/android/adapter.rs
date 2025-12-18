@@ -331,6 +331,17 @@ impl AdapterImpl {
     ) -> Result<impl Stream<Item = ConnectionEvent> + Send + Unpin + 'a> {
         Ok(stream::empty()) // TODO
     }
+
+    // async only to comply with bluer counterpart
+    #[cfg(feature = "l2cap")]
+    pub async fn open_l2cap_channel_listener(
+        &self,
+        secure: bool,
+    ) -> Result<crate::sys::l2cap_channel::L2capChannelListener> {
+        self.inner.adapter.vm().with_env(|env| {
+            crate::sys::l2cap_channel::open_l2cap_channel_listener(self.inner.adapter.as_ref(env), secure)
+        })
+    }
 }
 
 impl PartialEq for AdapterImpl {
