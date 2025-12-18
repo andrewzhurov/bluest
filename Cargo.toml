@@ -12,7 +12,7 @@ categories = ["asynchronous", "hardware-support", "os"]
 
 [package.metadata.docs.rs]
 features = ["serde", "unstable", "l2cap"]
-default-target = "x86_64-apple-darwin"
+default-target = "aarch64-linux-android"
 targets = [
     "x86_64-apple-darwin",
     "x86_64-pc-windows-msvc",
@@ -24,6 +24,7 @@ targets = [
 unstable = []
 l2cap = ["dep:piper", "futures-lite/std", "futures-lite/alloc", "bluer/l2cap"]
 serde = ["dep:serde", "uuid/serde", "bluer/serde"]
+default = ["unstable", "l2cap"]
 
 [dependencies]
 async-trait = "0.1.57"
@@ -61,8 +62,10 @@ bluer = { path = "../bluer/bluer", version = "0.16.1", features = ["bluetoothd"]
 tokio = { version = "1.20.1", features = ["rt-multi-thread"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
-java-spaghetti = { git = "https://github.com/Dirbaio/java-spaghetti", rev = "c7668f3cd5f07e2120d7ed008d193c1a4f4295ad" }
-async-channel = "2.2.0"
+# java-spaghetti = { git = "https://github.com/Dirbaio/java-spaghetti", rev = "c7668f3cd5f07e2120d7ed008d193c1a4f4295ad" }
+java-spaghetti = { path = "../java-spaghetti/java-spaghetti" }
+futures-util = "0.3.28" # for .peek() in L2capChannelListener
+async-channel = { version = "2.2.0", features = [] }
 piper = {version = "0.2.4", optional = true}
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]

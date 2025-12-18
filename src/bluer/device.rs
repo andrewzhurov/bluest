@@ -14,8 +14,8 @@ use crate::{btuuid, AdvertisementData, Device, Error, ManufacturerData, Result, 
 /// A Bluetooth LE device
 #[derive(Debug, Clone)]
 pub struct DeviceImpl {
-    pub(super) inner: Arc<bluer::Device>,
-    session: Arc<bluer::Session>,
+    pub inner: Arc<bluer::Device>,
+    pub session: Arc<bluer::Session>,
 }
 
 impl PartialEq for DeviceImpl {

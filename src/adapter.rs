@@ -8,7 +8,7 @@ use crate::{AdapterEvent, AdvertisingDevice, ConnectionEvent, Device, DeviceId, 
 ///
 /// The default adapter for the system may be accessed with the [`Adapter::default()`] method.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct Adapter(sys::adapter::AdapterImpl);
+pub struct Adapter(pub sys::adapter::AdapterImpl);
 
 /// Configuration options when creating the Bluetooth adapter interface.
 pub type AdapterConfig = sys::adapter::AdapterConfig;
@@ -165,5 +165,20 @@ impl Adapter {
         device: &'a Device,
     ) -> Result<impl Stream<Item = ConnectionEvent> + Send + Unpin + 'a> {
         self.0.device_connection_events(device).await
+    }
+
+    /// Open an L2CAP connection-oriented channel (CoC) to this device.
+    ///
+    /// # Platform specific
+    ///
+    /// Returns [`NotSupported`][crate::error::ErrorKind::NotSupported] on iOS/MacOS and Linux.
+    /// The `l2cap` feature is not available on Windows.
+    #[inline]
+    #[cfg(feature = "l2cap")]
+    pub async fn open_l2cap_channel_listener(
+        &self,
+        secure: bool,
+    ) -> Result<crate::sys::l2cap_channel::L2capChannelListener> {
+        self.0.open_l2cap_channel_listener(secure).await
     }
 }

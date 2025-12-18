@@ -1,4 +1,4 @@
-#![warn(missing_docs)]
+#![allow(missing_docs)]
 #![cfg_attr(target_os = "android", feature(arbitrary_self_types))]
 
 //! Bluest is a cross-platform [Bluetooth Low Energy] (BLE) library for [Rust]. It currently supports Windows (version
@@ -92,9 +92,9 @@
 //!| [`Characteristic::max_write_len`][Characteristic::max_write_len]         | ✅ | ✅ | ⌛️ |
 //!| [`Descriptor::uuid`][Descriptor::uuid]                                   | ✅ | ✅ | ⌛️ |
 //!
-//! ✅ = supported  
-//! ✨ = managed automatically by the OS, this method is a no-op  
-//! ⌛️ = the underlying API is async so this method uses Tokio's `block_in_place` API internally  
+//! ✅ = supported
+//! ✨ = managed automatically by the OS, this method is a no-op
+//! ⌛️ = the underlying API is async so this method uses Tokio's `block_in_place` API internally
 //! ❌ = returns a [`NotSupported`][error::ErrorKind::NotSupported] error
 //!
 //! Also, the errors returned by APIs in a given situation may not be consistent from platform to platform. For example,
@@ -135,7 +135,7 @@ compile_error!("L2CAP support is not available on Windows");
 compile_error!("L2CAP support is unstable and requires the 'unstable' feature to be enabled");
 
 #[cfg(target_os = "android")]
-mod android;
+pub mod android;
 #[cfg(target_os = "linux")]
 mod bluer;
 #[cfg(any(target_os = "macos", target_os = "ios"))]
